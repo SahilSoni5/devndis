@@ -1,7 +1,7 @@
 // All copy is carried over from the live devndis.com site (rewritten only for clarity).
 export const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/devndis.official/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/devndis/' },
+  { label: 'LinkedIn', href: 'https://in.linkedin.com/company/devndis?trk=public_post_feed-actor-name' },
   { label: 'Email', href: 'mailto:devndis.work@gmail.com' },
   { label: 'WhatsApp', href: 'https://wa.me/919619021701' },
 ]
