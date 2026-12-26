@@ -1,8 +1,12 @@
 import { useRef, useState, useEffect, Fragment } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { DESIGN, ENGINEERING, PROJECTS, RULES, SOCIALS } from './content.js'
+import { Link } from 'react-router-dom'
+import { DESIGN, ENGINEERING, PROJECTS, RULES } from './content.js'
+import { SERVICES } from './pagesContent.js'
 import { ProjectVisual } from './Visuals.jsx'
 
+// Cards link to a service page by matching its title.
+const serviceUrl = (title) => `/services/${SERVICES.find(s => s.title.toLowerCase() === title.toLowerCase())?.slug ?? ''}`
 const ease = [0.16, 1, 0.3, 1]
 export function Reveal({ children, delay = 0, as = 'div', ...rest }) {
   const M = motion[as]
@@ -55,7 +59,7 @@ function Panel({ id, title, accent, items, tagline }) {
             <li key={it.n} className="svc">
               <span className="svc-n mono">{it.n}</span>
               <div>
-                <h4>{it.title}</h4>
+                <h4><Link to={serviceUrl(it.title)}>{it.title} →</Link></h4>
                 <p>{it.body}</p>
                 <div className="pills">{it.tags.map(t => <span className="pill" key={t}>{t}</span>)}</div>
               </div>
@@ -67,13 +71,13 @@ function Panel({ id, title, accent, items, tagline }) {
   )
 }
 
-export function Capabilities() {
+export function Capabilities({ more }) {
   return (
     <section className="sec" id="capabilities" aria-labelledby="cap-h">
       <div className="wrap">
         <div className="sec-head">
           <Reveal><div className="kicker mono">Strategy · Creativity · Technology</div><Split as="h2" className="h2" id="cap-h">We don&apos;t just create. <span className="grad-text">We build.</span></Split></Reveal>
-          <Reveal delay={.1}><p className="lead">End-to-end solutions powered by creativity &amp; technology. All under one roof.</p></Reveal>
+          <Reveal delay={.1}><p className="lead">End-to-end solutions powered by creativity &amp; technology. All under one roof.</p>{more}</Reveal>
         </div>
         <div className="panels">
           <Panel id="design" accent="red" title="Design" tagline="Designs that don’t just look good — they communicate, connect and convert." items={DESIGN} />
@@ -118,13 +122,13 @@ export function Work() {
           </div>
           <motion.div className="hscroll-track" ref={track} style={reduced ? undefined : { x }}>
             {PROJECTS.map(p => (
-              <article className="proj" key={p.n} data-accent={p.accent} tabIndex={0} aria-label={p.title}>
+              <article className="proj" key={p.n} data-accent={p.accent} aria-label={p.title}>
                 <div className="proj-vis"><ProjectVisual kind={p.kind} /></div>
                 <div className="proj-info">
                   <div>
                     <span className="mono">{p.n} · {p.tag}</span>
                     <div className="roles">{p.roles.map(r => <em key={r} className={r === 'Design' ? 'rd' : 'rv'}>{r}</em>)}</div>
-                    <h3>{p.title}</h3>
+                    <h3><Link to={serviceUrl(p.title)}>{p.title} →</Link></h3>
                     <div className="sub">{p.sub}</div>
                     <p>{p.body}</p>
                   </div>
@@ -143,7 +147,7 @@ export function Work() {
   )
 }
 
-export function Values() {
+export function Values({ more }) {
   const acc = ['red', 'blue', 'yellow', 'pink']
   const grid = useRef(null)
   useEffect(() => {
@@ -171,7 +175,7 @@ export function Values() {
       <div className="wrap">
         <div className="sec-head">
           <Reveal><div className="kicker mono">The DEVNDIS standard</div><Split as="h2" className="h2" id="val-h">Rules we never break.</Split></Reveal>
-          <Reveal delay={.1}><p className="lead">Strategy, creativity and technology — four non-negotiables for every brand we build.</p></Reveal>
+          <Reveal delay={.1}><p className="lead">Strategy, creativity and technology — four non-negotiables for every brand we build.</p>{more}</Reveal>
         </div>
         <div className="rules" ref={grid}>
           {RULES.map((r, i) => (
@@ -182,25 +186,6 @@ export function Values() {
               </article>
             </Reveal>
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function Contact() {
-  return (
-    <section className="sec contact" id="contact" aria-labelledby="con-h">
-      <div className="wrap">
-        <Reveal><div className="kicker mono">Contact</div>
-          <h2 className="h-contact" id="con-h">Let's build something <span className="grad-text">unforgettable.</span></h2></Reveal>
-        <div className="contact-grid">
-          <Reveal>
-            <div className="direct">
-              {SOCIALS.map(s => <a key={s.label} href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{s.label}<span>↗</span></a>)}
-            </div>
-            <p className="mono" style={{ marginTop: 24 }}>Response time: &lt; 24 hours</p>
-          </Reveal>
         </div>
       </div>
     </section>

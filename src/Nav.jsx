@@ -1,23 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { SOCIALS } from './content.js'
+import { SERVICES } from './pagesContent.js'
 import Logo from './Logo.jsx'
 
-const ease = [0.16, 1, 0.3, 1]
-const DISCIPLINES = [
-  { label: 'Designing', href: '#design', tag: 'Design' },
-  { label: 'UI/UX & Web design', href: '#design', tag: 'Design' },
-  { label: 'AI Content', href: '#design', tag: 'Design' },
-  { label: 'Social media content', href: '#design', tag: 'Design' },
-  { label: 'Web development', href: '#development', tag: 'Dev' },
-  { label: 'Software development', href: '#development', tag: 'Dev' },
-  { label: 'Workflow', href: '#development', tag: 'Dev' },
-  { label: 'AI automation', href: '#development', tag: 'Dev' },
-]
+const DISCIPLINES = SERVICES.map(s => ({ label: s.title, href: `/services/${s.slug}`, tag: s.team }))
 const EXPLORE = [
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Design Lab', href: '#lab', badge: 'Interactive' },
-  { label: 'What we do', href: '#work' },
-  { label: 'Values', href: '#values' },
+  { label: 'All services', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'How we work', href: '/process' },
+  { label: 'Design Lab', href: '/design-lab', badge: 'Interactive' },
+  { label: 'Join us', href: '/internship' },
+  { label: 'Contact', href: '/contact' },
 ]
 const ICONS = {
   Instagram: <path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm4.8-2.3a.9.9 0 100 1.8.9.9 0 000-1.8z" />,
@@ -48,24 +42,24 @@ export default function Nav({ hidden, ready }) {
       <header className={'nav' + (hidden && !open ? ' hide' : '') + (open ? ' open' : '') + (ready ? ' in' : '')} role="banner">
         <div className="nav-shell">
           <div className="nav-bar">
-            <button ref={btn} className="nav-toggle" aria-expanded={open} aria-controls="mega" onClick={() => setOpen(!open)}>
-              <span className="burger" aria-hidden="true"><i /><i /></span>Menu
+            <button ref={btn} className="nav-toggle" aria-label="Menu" aria-expanded={open} aria-controls="mega" onClick={() => setOpen(!open)}>
+              <span className="burger" aria-hidden="true"><i /><i /></span>
             </button>
-            <a className="logo nav-logo" href="#top" aria-label="DEVNDIS home" onClick={close}><Logo variant="white" /></a>
+            <Link className="logo nav-logo" to="/" aria-label="DEVNDIS home" onClick={close}><Logo variant="white" /></Link>
             <div className="nav-actions">
-              <a className="nav-pill ghost" href="#lab" onClick={close} tabIndex={open ? 0 : -1}>Design Lab</a>
-              <a className="nav-pill solid" href="#contact" onClick={close}>Let's talk</a>
+              <Link className="nav-pill ghost" to="/quote" onClick={close} tabIndex={open ? 0 : -1}>Get a quote</Link>
+              <Link className="nav-pill solid" to="/contact" onClick={close}>Let's talk</Link>
             </div>
           </div>
           <div className="mega-wrap" id="mega" ref={panel} inert={open ? undefined : ''} aria-hidden={!open} role="dialog" aria-label="Site menu">
             <div className="mega">
               <div className="mega-col card mega-item" style={item()}>
                 <span className="mono">Disciplines</span>
-                <ul>{DISCIPLINES.map(d => <li key={d.label} className="mega-item" style={item()}><a href={d.href} onClick={close}>{d.label}<em className={d.tag === 'Design' ? 'rd' : 'rv'}>{d.tag}</em></a></li>)}</ul>
+                <ul>{DISCIPLINES.map(d => <li key={d.label} className="mega-item" style={item()}><Link to={d.href} onClick={close}>{d.label}<em className={d.tag === 'Design' ? 'rd' : 'rv'}>{d.tag}</em></Link></li>)}</ul>
               </div>
               <div className="mega-col mega-item" style={item()}>
                 <span className="mono">Explore</span>
-                <ul>{EXPLORE.map(d => <li key={d.label} className="mega-item" style={item()}><a href={d.href} onClick={close}>{d.label}{d.badge && <em className="rn">{d.badge}</em>}</a></li>)}</ul>
+                <ul>{EXPLORE.map(d => <li key={d.label} className="mega-item" style={item()}><Link to={d.href} onClick={close}>{d.label}{d.badge && <em className="rn">{d.badge}</em>}</Link></li>)}</ul>
                 <div className="mega-social mega-item" style={item()}>
                   {SOCIALS.map(s => (
                     <a key={s.label} href={s.href} aria-label={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
@@ -74,12 +68,12 @@ export default function Nav({ hidden, ready }) {
                   ))}
                 </div>
               </div>
-              <a className="mega-promo mega-item" style={item()} href="#contact" onClick={close}>
+              <Link className="mega-promo mega-item" style={item()} to="/quote" onClick={close}>
                 <span className="mono">Start here</span>
                 <h3>Have a project in mind?</h3>
                 <div className="promo-vis" aria-hidden="true"><i className="c1" /><i className="c2" /><i className="c3" /></div>
-                <span className="promo-btn">Start a project →</span>
-              </a>
+                <span className="promo-btn">Get a quote →</span>
+              </Link>
             </div>
           </div>
         </div>

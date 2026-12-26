@@ -1,15 +1,9 @@
 // All copy is carried over from the live devndis.com site (rewritten only for clarity).
 export const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/devndis.official/' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/devndis' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/devndis/' },
   { label: 'Email', href: 'mailto:devndis.work@gmail.com' },
   { label: 'WhatsApp', href: 'https://wa.me/919619021701' },
-]
-export const NAV = [
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Design Lab', href: '#lab' },
-  { label: 'What we do', href: '#work' },
-  { label: 'Values', href: '#values' },
 ]
 // Design and Development are presented as equal disciplines.
 export const DESIGN = [

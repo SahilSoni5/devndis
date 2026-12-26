@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import Hero from './Hero.jsx'
 import DesignLab from './DesignLab.jsx'
-import { Marquee, Capabilities, Work, Values, Contact } from './Sections.jsx'
 import Nav from './Nav.jsx'
 import Footer from './Footer.jsx'
+import Seo from './Seo.jsx'
+import { Cta, Legal } from './PageParts.jsx'
+import { LEGAL_UPDATED, PRIVACY, TERMS } from './pagesContent.js'
+import Home from './pages/Home.jsx'
+import { Services, Service } from './pages/Services.jsx'
+import About from './pages/About.jsx'
+import Process from './pages/Process.jsx'
+import { Contact, Quote, Internship } from './pages/Forms.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function Intro({ done }) {
   return (
@@ -24,10 +32,26 @@ function Intro({ done }) {
   )
 }
 
+// New page: start at the top and move keyboard focus there. Back/forward: leave the scroll to the browser.
+function PageChange() {
+  const { pathname, hash } = useLocation()
+  const type = useNavigationType()
+  const first = useRef(true)
+  useEffect(() => {
+    const initial = first.current
+    first.current = false
+    if (hash) { document.getElementById(hash.slice(1))?.scrollIntoView(); return }
+    if (initial) return
+    if (type !== 'POP') scrollTo({ top: 0, behavior: 'instant' })
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [pathname, hash]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
 export default function App() {
   const reduced = useReducedMotion()
-  const [intro, setIntro] = useState(!reduced)
-  const [menu, setMenu] = useState(false)
+  const path = useLocation().pathname.replace(/\/+$/, '') || '/'
+  const [intro, setIntro] = useState(!reduced && path === '/')
   const [hide, setHide] = useState(false)
   useEffect(() => {
     let last = scrollY
@@ -41,21 +65,30 @@ export default function App() {
     addEventListener('pointermove', m, { passive: true }); return () => removeEventListener('pointermove', m)
   }, [reduced])
   useEffect(() => { const t = setTimeout(() => setIntro(false), 2800); return () => clearTimeout(t) }, []) // safety net if the intro animation stalls
-  useEffect(() => { document.body.style.overflow = intro || menu ? 'hidden' : '' }, [intro, menu])
+  useEffect(() => { document.body.style.overflow = intro ? 'hidden' : '' }, [intro])
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <AnimatePresence>{intro && <Intro done={() => setIntro(false)} />}</AnimatePresence>
       <div className="cursor-glow" aria-hidden="true" />
+      <Seo path={path} />
+      <PageChange />
       <Nav hidden={hide} ready={!intro} />
-      <main id="main">
-        <Hero ready={!intro} />
-        <Marquee />
-        <Capabilities />
-        <DesignLab />
-        <Work />
-        <Values />
-        <Contact />
+      <main id="main" tabIndex={-1} key={path}>
+        <Routes>
+          <Route path="/" element={<Home ready={!intro} />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<Service />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/process" element={<Process />} />
+          <Route path="/design-lab" element={<div className="lab-page"><DesignLab as="h1" /><Cta /></div>} />
+          <Route path="/quote" element={<Quote />} />
+          <Route path="/internship" element={<Internship />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Legal title="Privacy Policy" updated={LEGAL_UPDATED} sections={PRIVACY} />} />
+          <Route path="/terms" element={<Legal title="Terms of Use" updated={LEGAL_UPDATED} sections={TERMS} />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
     </>

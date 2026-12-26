@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useRef, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Magnetic from './Magnetic.jsx'
@@ -191,7 +192,7 @@ function useHeroEngine(sectionRef, refs, reduced) {
     let W = 0, H = 0, dpr = 1, visible = true, raf = 0, rect = section.getBoundingClientRect()
     const grid = section.querySelector('.hero-grid')
 
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.current.getBoundingClientRect(); W = r.width; H = r.height; cv.current.width = W * dpr; cv.current.height = H * dpr; rect = section.getBoundingClientRect() }
+    const size = () => { if (!cv.current) return; dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.current.getBoundingClientRect(); W = r.width; H = r.height; cv.current.width = W * dpr; cv.current.height = H * dpr; rect = section.getBoundingClientRect() }
 
     const drawAurora = (t) => {
       const w = 256, h = 144
@@ -209,7 +210,7 @@ function useHeroEngine(sectionRef, refs, reduced) {
     const drawKnot = (t) => drawStack(ctx, W, H, dpr, t, pointer)
 
     size()
-    const ro = new ResizeObserver(() => { size(); if (reduced) { drawKnot(5000); drawAurora(5000) } }); ro.observe(cv.current)
+    const ro = new ResizeObserver(() => { if (!cv.current) return; size(); if (reduced) { drawKnot(5000); drawAurora(5000) } }); ro.observe(cv.current)
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting }); io.observe(section)
     const move = (e) => {
       pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = (e.clientY / innerHeight) * 2 - 1
@@ -292,7 +293,7 @@ export default function Hero({ ready }) {
             Designers and developers under one roof — we shape the idea, build <b>fast, cinematic web products</b>, automate the busywork and create <b>brands and design systems</b> that last.
           </motion.p>
           <motion.div className="hero-cta" variants={fade} custom={1} initial="hide" animate={st}>
-            <Magnetic><a className="btn red" href="#contact">Start a project <span className="arr" aria-hidden="true">→</span></a></Magnetic>
+            <Magnetic><Link className="btn red" to="/quote">Start a project <span className="arr" aria-hidden="true">→</span></Link></Magnetic>
           </motion.div>
         </div>
       </div>

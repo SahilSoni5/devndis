@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { SOCIALS } from './content.js'
+
+const PAGES = [['Services', '/services'], ['About', '/about'], ['How we work', '/process'], ['Get a quote', '/quote'], ['Join us', '/internship']]
 
 function Clock() {
   const [t, setT] = useState('')
@@ -38,10 +41,10 @@ export default function Footer() {
       <div className="foot-orb" ref={orb} aria-hidden="true" />
       <div className="wrap">
         <div className="foot-top">
-          <div className="foot-cta" data-rise="0"><p>Have a project in mind?</p><a className="foot-pill" href="#contact">Let's talk</a></div>
-          <nav className="foot-links" aria-label="Social" data-rise="1">{SOCIALS.slice(0, 2).map(link)}</nav>
-          <nav className="foot-links" aria-label="Contact" data-rise="2">{SOCIALS.slice(2).map(link)}</nav>
-          <a className="foot-top-btn" href="#top" data-rise="3"><i aria-hidden="true" />Back to top</a>
+          <div className="foot-cta" data-rise="0"><p>Have a project in mind?</p><Link className="foot-pill" to="/contact">Let's talk</Link></div>
+          <nav className="foot-links" aria-label="Pages" data-rise="1">{PAGES.map(([l, to]) => <Link key={to} to={to}>{l}</Link>)}</nav>
+          <nav className="foot-links" aria-label="Social and contact" data-rise="2">{SOCIALS.map(link)}</nav>
+          <button type="button" className="foot-top-btn" data-rise="3" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}><i aria-hidden="true" />Back to top</button>
         </div>
       </div>
       <div className="foot-marquee" data-rise="1">
@@ -49,6 +52,7 @@ export default function Footer() {
       </div>
       <div className="wrap foot-base">
         <span>© 2026 DEVNDIS Studio. All rights reserved.</span>
+        <nav className="foot-legal" aria-label="Legal"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Use</Link></nav>
         <span><Clock /></span>
       </div>
     </footer>

@@ -6,7 +6,7 @@ const COLORS = [['Red', '#FF3B45'], ['Orange', '#FF813A'], ['Yellow', '#FFD84D']
 const WEIGHTS = [['Light', 300], ['Regular', 400], ['Semibold', 600]]
 
 // Interactive demo: the designer's controls and the developer's output are the same object.
-export default function DesignLab() {
+export default function DesignLab({ as = 'h2' }) {
   const [c, setC] = useState(COLORS[4][1])
   const [radius, setRadius] = useState(20)
   const [w, setW] = useState(600)
@@ -16,7 +16,7 @@ export default function DesignLab() {
     <section className="sec lab" id="lab" aria-labelledby="lab-h">
       <div className="wrap">
         <div className="sec-head">
-          <Reveal><div className="kicker mono">Design × code</div><Split as="h2" className="h2" id="lab-h">Design it. Tweak it. <span className="grad-text">Ship it.</span></Split></Reveal>
+          <Reveal><div className="kicker mono">Design × code</div><Split as={as} className="h2" id="lab-h">Design it. Tweak it. <span className="grad-text">Ship it.</span></Split></Reveal>
           <Reveal delay={.1}><p className="lead">Our design systems are code from day one. Change the tokens below and watch the component — and the CSS a developer would ship — update together. A live demo, not client work.</p></Reveal>
         </div>
         <div className="lab-grid">
